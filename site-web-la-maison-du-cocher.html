@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La Maison du Cocher - Angers</title>
+    <meta name="description" content="Charmante maisonnette du XIXe siècle dans le triangle d'or d'Angers. Studio et chambre indépendants, cour intérieure verdoyante et au calme." />
+    <style>
+      :root {
+        --vert: #4a5d4a;
+        --vert-fonce: #33422f;
+        --ardoise: #3d4852;
+        --creme: #faf7f2;
+        --texte: #2c332c;
+        --accent: #b5895a;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--texte);
+        background: var(--creme);
+        line-height: 1.7;
+      }
+      h1, h2, h3 { font-family: "Palatino Linotype", Georgia, serif; color: var(--vert-fonce); }
+      header {
+        background: linear-gradient(160deg, var(--vert-fonce), var(--vert));
+        color: #fff;
+        text-align: center;
+        padding: 72px 24px 60px;
+      }
+      header h1 { color: #fff; font-size: 2.6em; letter-spacing: 2px; }
+      header p.sous-titre { font-style: italic; font-size: 1.15em; opacity: 0.9; margin-top: 10px; }
+      nav {
+        background: var(--ardoise);
+        text-align: center;
+        padding: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        margin: 0 18px;
+        font-size: 0.95em;
+        letter-spacing: 1px;
+      }
+      nav a:hover { color: var(--accent); }
+      section { max-width: 880px; margin: 0 auto; padding: 56px 24px; }
+      section h2 {
+        font-size: 1.9em;
+        border-bottom: 2px solid var(--accent);
+        display: inline-block;
+        padding-bottom: 6px;
+        margin-bottom: 28px;
+      }
+      .intro { text-align: center; font-size: 1.15em; max-width: 720px; margin: 0 auto; }
+      .logements { display: flex; flex-wrap: wrap; gap: 28px; }
+      .carte {
+        flex: 1 1 320px;
+        background: #fff;
+        border: 1px solid #e4ded3;
+        border-radius: 10px;
+        padding: 28px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      }
+      .carte h3 { font-size: 1.35em; margin-bottom: 12px; }
+      .carte ul { padding-left: 20px; }
+      .carte li { margin: 6px 0; }
+      .atouts { display: flex; flex-wrap: wrap; gap: 18px; }
+      .atout {
+        flex: 1 1 200px;
+        background: #fff;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        border-top: 3px solid var(--accent);
+      }
+      .atout .titre { font-weight: bold; color: var(--vert-fonce); margin-bottom: 6px; }
+      .galerie { display: flex; flex-wrap: wrap; gap: 18px; }
+      .photo {
+        flex: 1 1 260px;
+        aspect-ratio: 4 / 3;
+        background: linear-gradient(160deg, #e8e2d5, #d5d8cf);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #7a8272;
+        font-size: 0.9em;
+        font-style: italic;
+        text-align: center;
+        padding: 12px;
+        border: 1px dashed #b3b8a9;
+      }
+      .photo::before { content: "\1F4F7"; font-size: 2em; font-style: normal; margin-bottom: 8px; }
+      .tarifs-box {
+        background: #fff;
+        border: 1px solid #e4ded3;
+        border-radius: 10px;
+        padding: 32px;
+        text-align: center;
+      }
+      .contact-grid { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; margin-top: 24px; }
+      .contact-item {
+        background: #fff;
+        border-radius: 10px;
+        padding: 22px 32px;
+        text-align: center;
+        border: 1px solid #e4ded3;
+      }
+      .contact-item .titre { font-size: 0.85em; text-transform: uppercase; letter-spacing: 2px; color: var(--vert); }
+      .contact-item .valeur { font-size: 1.25em; margin-top: 6px; }
+      .contact-item a { color: var(--texte); text-decoration: none; }
+      footer {
+        background: var(--ardoise);
+        color: #cfd6cf;
+        text-align: center;
+        padding: 26px;
+        font-size: 0.9em;
+      }
+      @media (max-width: 600px) {
+        header h1 { font-size: 1.9em; }
+        nav a { display: inline-block; margin: 6px 10px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>La Maison du Cocher</h1>
+      <p class="sous-titre">Dans le triangle d'or d'Angers &mdash; maisonnette du XIXe si&egrave;cle, cour int&eacute;rieure verdoyante et au calme</p>
+    </header>
+
+    <nav>
+      <a href="#photos">Photos</a>
+      <a href="#logements">Logements</a>
+      <a href="#atouts">Atouts</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <section>
+      <p class="intro">
+        Charmante maisonnette du XIXe si&egrave;cle dans une cour int&eacute;rieure verdoyante et au calme, avec acc&egrave;s ind&eacute;pendant.
+        Enti&egrave;rement restaur&eacute;e avec une d&eacute;coration respectant les mat&eacute;riaux naturels
+        (bois, pierres, ardoise et schiste), elle comprend 2 logements avec climatisations ind&eacute;pendantes.
+      </p>
+    </section>
+
+    <section id="logements">
+      <h2>Les logements</h2>
+      <div class="logements">
+        <div class="carte">
+          <h3>Studio &mdash; rez-de-chauss&eacute;e</h3>
+          <ul>
+            <li>Environ 20 m&sup2;</li>
+            <li>Kitchenette &eacute;quip&eacute;e : vaisselle, plaques vitro, four micro-ondes combin&eacute;, r&eacute;frig&eacute;rateur avec freezer</li>
+            <li>Lit double (140&times;190)</li>
+            <li>Salle de bain avec lavabo, douche &agrave; l'italienne, WC</li>
+            <li>Espace table avec 2 tabourets hauts</li>
+          </ul>
+        </div>
+        <div class="carte">
+          <h3>Chambre &mdash; 1er &eacute;tage</h3>
+          <ul>
+            <li>Environ 20 m&sup2;</li>
+            <li>Coin bureau incluant kit caf&eacute;-th&eacute;</li>
+            <li>Lit double (160&times;200)</li>
+            <li>Salle de bain avec lavabo, douche &agrave; l'italienne, WC</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="atouts">
+      <h2>Atouts</h2>
+      <div class="atouts">
+        <div class="atout">
+          <div class="titre">Terrasse pav&eacute;e</div>
+          Table et chaises dans la cour pour profiter de la douceur angevine.
+        </div>
+        <div class="atout">
+          <div class="titre">Linge fourni</div>
+          Draps et linge de toilette fournis dans les deux logements.
+        </div>
+        <div class="atout">
+          <div class="titre">Emplacement id&eacute;al</div>
+          &Agrave; pied de tous commerces, restaurants, bars, Jardin du Mail, gare SNCF, transports en commun, Centre de Congr&egrave;s, UCO, ESA&hellip;
+        </div>
+        <div class="atout">
+          <div class="titre">Langues parl&eacute;es</div>
+          Fran&ccedil;ais, Anglais, Allemand, Espagnol.
+        </div>
+      </div>
+    </section>
+
+    <section id="photos">
+      <h2>En images</h2>
+      <div class="galerie">
+        <div class="photo">Vue d'ensemble (remplacer par votre photo : photo1.jpg)</div>
+        <div class="photo">Lit rez-de-chauss&eacute;e (photo2.jpg)</div>
+        <div class="photo">Espace cuisine du studio (photo3.jpg)</div>
+        <div class="photo">Douche &agrave; l'italienne (photo4.jpg)</div>
+      </div>
+    </section>
+
+    <section id="tarifs">
+      <h2>Tarifs et disponibilit&eacute;s</h2>
+      <div class="tarifs-box">
+        <p>Tarifs et disponibilit&eacute;s par email ou t&eacute;l&eacute;phone. Situation g&eacute;ographique id&eacute;ale
+        pour un s&eacute;jour d&eacute;tente ou professionnel au coeur d'Angers&nbsp;!</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="titre">Email</div>
+          <div class="valeur"><a href="mailto:info@lamaisonducocher.com">info@lamaisonducocher.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="titre">T&eacute;l&eacute;phone</div>
+          <div class="valeur"><a href="tel:+33676746848">06 76 74 68 48</a></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; La Maison du Cocher &mdash; Angers
+    </footer>
+  </body>
+</html>
