@@ -95,6 +95,138 @@
         border: 1px dashed #b3b8a9;
       }
       .photo::before { content: "\1F4F7"; font-size: 2em; font-style: normal; margin-bottom: 8px; }
+      /* Carrousel photos */
+      .carrousel {
+        position: relative;
+        max-width: 880px;
+        margin: 0 auto;
+      }
+      .carrousel-track {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        background: linear-gradient(160deg, #e8e2d5, #d5d8cf);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px dashed #b3b8a9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .carrousel-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.6s ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        color: #7a8272;
+        font-style: italic;
+        text-align: center;
+        padding: 16px;
+      }
+      .carrousel-slide.active { opacity: 1; }
+      .carrousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .carrousel-slide .numero { font-size: 2.4em; font-style: normal; margin-bottom: 10px; }
+      .carrousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(51,66,47,0.75);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        font-size: 1.3em;
+        cursor: pointer;
+        z-index: 5;
+      }
+      .carrousel-btn.prev { left: 12px; }
+      .carrousel-btn.next { right: 12px; }
+      .carrousel-points { text-align: center; margin-top: 14px; }
+      .carrousel-points span {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #c9cec2;
+        margin: 0 5px;
+        cursor: pointer;
+      }
+      .carrousel-points span.active { background: var(--vert-fonce); }
+      /* Vidéos */
+      .videos { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+      .video-carte { flex: 1 1 340px; max-width: 420px; }
+      .video-cadre {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: var(--ardoise);
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #cfd6cf;
+        font-style: italic;
+        text-align: center;
+        padding: 16px;
+      }
+      .video-cadre iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .video-carte .legende { text-align: center; margin-top: 10px; font-size: 0.95em; color: var(--vert-fonce); }
+      .avis { display: flex; flex-wrap: wrap; gap: 18px; }
+      .avis-note {
+        text-align: center;
+        background: #fff;
+        border: 1px solid #e4ded3;
+        border-radius: 10px;
+        padding: 20px 32px;
+        margin-bottom: 26px;
+        display: inline-block;
+      }
+      .avis-note .chiffre { font-size: 2em; color: var(--vert-fonce); font-weight: bold; }
+      .avis-note .detail { font-size: 0.9em; color: #6b7364; }
+      .avis-carte {
+        flex: 1 1 280px;
+        background: #fff;
+        border: 1px solid #e4ded3;
+        border-radius: 10px;
+        padding: 22px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      }
+      .avis-carte .etoiles { color: var(--accent); letter-spacing: 2px; }
+      .avis-carte .auteur { font-weight: bold; color: var(--vert-fonce); margin-top: 10px; font-size: 0.95em; }
+      .avis-carte .source { font-size: 0.8em; color: #6b7364; font-style: italic; }
+      .carte-map {
+        position: relative;
+        width: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #e4ded3;
+      }
+      .carte-map iframe { display: block; width: 100%; height: 420px; border: 0; }
+      .adresse-box {
+        background: #fff;
+        border: 1px solid #e4ded3;
+        border-radius: 10px;
+        padding: 24px;
+        margin-bottom: 24px;
+        text-align: center;
+      }
+      .adresse-box .titre { font-size: 0.85em; text-transform: uppercase; letter-spacing: 2px; color: var(--vert); }
+      .adresse-box .valeur { font-size: 1.25em; margin: 8px 0 14px; }
+      .btn-itineraire {
+        display: inline-block;
+        background: var(--vert-fonce);
+        color: #fff !important;
+        text-decoration: none;
+        padding: 10px 26px;
+        border-radius: 6px;
+        font-size: 0.95em;
+      }
       .tarifs-box {
         background: #fff;
         border: 1px solid #e4ded3;
@@ -134,8 +266,11 @@
 
     <nav>
       <a href="#photos">Photos</a>
+      <a href="#avis">Avis</a>
       <a href="#logements">Logements</a>
       <a href="#atouts">Atouts</a>
+      <a href="#videos">Vid&eacute;os</a>
+      <a href="#localisation">Localisation</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -197,12 +332,139 @@
 
     <section id="photos">
       <h2>En images</h2>
-      <div class="galerie">
-        <div class="photo">Vue d'ensemble (remplacer par votre photo : photo1.jpg)</div>
-        <div class="photo">Lit rez-de-chauss&eacute;e (photo2.jpg)</div>
-        <div class="photo">Espace cuisine du studio (photo3.jpg)</div>
-        <div class="photo">Douche &agrave; l'italienne (photo4.jpg)</div>
+      <div class="carrousel" id="carrousel">
+        <div class="carrousel-track">
+          <div class="carrousel-slide active"><img src="images/photo1.jpg" alt="Vue d'ensemble de la maison dans la cour"></div>
+          <div class="carrousel-slide"><img src="images/photo2.jpg" alt="Lit du studio au rez-de-chauss&eacute;e, mur en pierre"></div>
+          <div class="carrousel-slide"><img src="images/photo3.jpg" alt="Kitchenette &eacute;quip&eacute;e du studio"></div>
+          <div class="carrousel-slide"><img src="images/photo4.jpg" alt="Espace table avec 2 tabourets hauts devant la fen&ecirc;tre"></div>
+          <div class="carrousel-slide"><img src="images/photo5.jpg" alt="Salle de douche &agrave; l'italienne du studio"></div>
+          <div class="carrousel-slide"><img src="images/photo6.jpg" alt="Toilettes du studio avec s&egrave;che-serviettes"></div>
+        </div>
+        <button class="carrousel-btn prev" aria-label="Photo pr&eacute;c&eacute;dente">&#10094;</button>
+        <button class="carrousel-btn next" aria-label="Photo suivante">&#10095;</button>
+        <div class="carrousel-points" id="carrousel-points"></div>
       </div>
+    </section>
+
+    <section id="videos">
+      <h2>D&eacute;couvrir la r&eacute;gion</h2>
+      <div class="videos">
+        <div class="video-carte">
+          <div class="video-cadre" id="video-1">Vid&eacute;o 1 &mdash; ins&eacute;rez le lien d'une vid&eacute;o YouTube ou Vimeo sur la r&eacute;gion</div>
+          <div class="legende">Vid&eacute;o sur la r&eacute;gion &mdash; emplacement 1</div>
+        </div>
+        <div class="video-carte">
+          <div class="video-cadre" id="video-2">Vid&eacute;o 2 &mdash; ins&eacute;rez le lien d'une vid&eacute;o YouTube ou Vimeo sur la r&eacute;gion</div>
+          <div class="legende">Vid&eacute;o sur la r&eacute;gion &mdash; emplacement 2</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <h2>Avis clients</h2>
+      <div class="avis-note">
+        <div class="chiffre">9,9 / 10</div>
+        <div class="detail">Note moyenne des 13 avis affich&eacute;s &mdash; Booking.com</div>
+      </div>
+      <div class="avis">
+        <div class="avis-carte">
+          <div class="etoiles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Le logement et la proximit&eacute; du centre-ville, l'accueil.</p>
+          <div class="auteur">Soen</div>
+          <div class="source">Avis Booking.com</div>
+        </div>
+        <div class="avis-carte">
+          <div class="etoiles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Parfait. L'emplacement, le calme tout en &eacute;tant dans le centre-ville, le cadre, le fait que les &eacute;quipements &eacute;taient neufs, le confort de la literie et l'accueil.</p>
+          <div class="auteur">C&eacute;line</div>
+          <div class="source">Avis Booking.com</div>
+        </div>
+        <div class="avis-carte">
+          <div class="etoiles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Localisation et qualit&eacute; du bien.</p>
+          <div class="auteur">Steve</div>
+          <div class="source">Avis Booking.com</div>
+        </div>
+        <div class="avis-carte">
+          <div class="etoiles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Belle d&eacute;couverte. L'emplacement au centre d'Angers, mais calme et verdoyant. Un accueil chaleureux.</p>
+          <div class="auteur">R&eacute;gine</div>
+          <div class="source">Avis Booking.com</div>
+        </div>
+        <div class="avis-carte">
+          <div class="etoiles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Je me suis sentie comme chez moi et tr&egrave;s &agrave; l'aise l&agrave;-bas. C'&eacute;tait tr&egrave;s moderne et confortable. C'&eacute;tait l'endroit id&eacute;al pour une voyageuse solitaire comme moi. Je me suis sentie tr&egrave;s bien accueillie et en s&eacute;curit&eacute;. C'&eacute;tait parfait.</p>
+          <div class="auteur">Katherine</div>
+          <div class="source">Avis Booking.com</div>
+        </div>
+        <div class="avis-carte">
+          <div class="etoiles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Tout &eacute;tait parfait. Merci&nbsp;!</p>
+          <div class="auteur">Fabienne</div>
+          <div class="source">Avis Booking.com</div>
+        </div>
+        <div class="avis-carte">
+          <div class="etoiles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Confort, charme et calme. Un lieu plein de charme qui vient d'&ecirc;tre r&eacute;nov&eacute; avec beaucoup de go&ucirc;t. La chambre est grande, confortable, impeccablement propre. Le petit jardin ravissant et le lieu tr&egrave;s calme tout en &eacute;tant proche du centre.</p>
+          <div class="auteur">Catherine</div>
+          <div class="source">Avis Booking.com &mdash; chambre &agrave; l'&eacute;tage</div>
+        </div>
+        <div class="avis-carte">
+          <div class="etoiles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>L'accueil, le calme, l'emplacement.</p>
+          <div class="auteur">Laurent</div>
+          <div class="source">Avis Booking.com &mdash; chambre &agrave; l'&eacute;tage</div>
+        </div>
+        <div class="avis-carte">
+          <div class="etoiles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>H&ocirc;te accueillant, chambre agr&eacute;able dans l'hypercentre d'Angers, jardin tr&egrave;s mignon pour profiter du petit d&eacute;jeuner.</p>
+          <div class="auteur">Bastien</div>
+          <div class="source">Avis Booking.com &mdash; chambre &agrave; l'&eacute;tage</div>
+        </div>
+        <div class="avis-carte">
+          <div class="etoiles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Excellent accueil, calme et confortable. La clim, un plus. Je recommande&nbsp;!</p>
+          <div class="auteur">Frederic</div>
+          <div class="source">Avis Booking.com &mdash; chambre &agrave; l'&eacute;tage</div>
+        </div>
+        <div class="avis-carte">
+          <div class="etoiles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Accueil et chambre au top. Superbe chambre &agrave; l'&eacute;tage avec mur en pierre apparente. Tout est fait avec go&ucirc;t, quasi neuf et de bonne qualit&eacute;. Un accueil au top.</p>
+          <div class="auteur">Jonathan</div>
+          <div class="source">Avis Booking.com &mdash; chambre &agrave; l'&eacute;tage</div>
+        </div>
+        <div class="avis-carte">
+          <div class="etoiles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Le calme du logement, la hauteur sous plafond, la qualit&eacute; du logement.</p>
+          <div class="auteur">Romain</div>
+          <div class="source">Avis Booking.com &mdash; chambre &agrave; l'&eacute;tage</div>
+        </div>
+        <div class="avis-carte">
+          <div class="etoiles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>Le logement &eacute;tait tr&egrave;s propre et tr&egrave;s soign&eacute; et la literie confortable. Tr&egrave;s bien plac&eacute;, &agrave; proximit&eacute; du tramway et de la gare.</p>
+          <div class="auteur">Estelle</div>
+          <div class="source">Avis Booking.com &mdash; chambre &agrave; l'&eacute;tage</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="localisation">
+      <h2>Localisation</h2>
+      <div class="adresse-box">
+        <div class="titre">Adresse</div>
+        <div class="valeur">La Maison du Cocher<br />25 rue Hanneloup, 49100 Angers</div>
+        <a class="btn-itineraire" href="https://www.google.com/maps/dir/?api=1&destination=25+rue+Hanneloup+49100+Angers" target="_blank" rel="noopener">Itin&eacute;raire Google Maps</a>
+      </div>
+      <div class="carte-map">
+        <iframe
+          src="https://www.google.com/maps?q=25+rue+Hanneloup+49100+Angers&z=15&output=embed"
+          title="Carte Google Maps - La Maison du Cocher, 25 rue Hanneloup Angers"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <p style="text-align:center; margin-top:18px; font-size:0.95em;">Dans le triangle d'or d'Angers : &agrave; pied des commerces, restaurants, bars, du Jardin du Mail, de la gare SNCF, du Centre de Congr&egrave;s, de l'UCO et de l'ESA&hellip;</p>
     </section>
 
     <section id="tarifs">
@@ -230,5 +492,30 @@
     <footer>
       &copy; La Maison du Cocher &mdash; Angers
     </footer>
+
+    <script>
+      // Carrousel photos : d&eacute;filement auto, boutons et points de navigation
+      (function () {
+        var slides = document.querySelectorAll('#carrousel .carrousel-slide');
+        var pointsBox = document.getElementById('carrousel-points');
+        if (!slides.length) return;
+        var index = 0;
+        slides.forEach(function (_, i) {
+          var dot = document.createElement('span');
+          if (i === 0) dot.className = 'active';
+          dot.addEventListener('click', function () { show(i); });
+          pointsBox.appendChild(dot);
+        });
+        var dots = pointsBox.querySelectorAll('span');
+        function show(i) {
+          index = (i + slides.length) % slides.length;
+          slides.forEach(function (s, j) { s.classList.toggle('active', j === index); });
+          dots.forEach(function (d, j) { d.classList.toggle('active', j === index); });
+        }
+        document.querySelector('.carrousel-btn.prev').addEventListener('click', function () { show(index - 1); });
+        document.querySelector('.carrousel-btn.next').addEventListener('click', function () { show(index + 1); });
+        setInterval(function () { show(index + 1); }, 5000);
+      })();
+    </script>
   </body>
 </html>
